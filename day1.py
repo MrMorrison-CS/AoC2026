@@ -15,7 +15,6 @@ def part1(numDict):
     for i in range(3):
         res = sorted(numDict, key=numDict.get, reverse=True)[i]
         pt1 = pt1*int(res)
-        
     return pt1
 
 def part2(numDict):
@@ -28,11 +27,12 @@ def part2(numDict):
 start = perf_counter()
 
 numbers = getData()
-
 numDict = countFreq(numbers)
+
 pt1 = part1(numDict)
 pt2 = part2(numDict)
 end = perf_counter()
+
 print("Part 1:",pt1)
 print("Part 2:",pt2)
 print("time elapsed:",end-start)
