@@ -12,27 +12,28 @@ def countFreq(data):
         
 def part1(numDict):
     pt1=1
+    sortedDict = sorted(numDict, key=numDict.get, reverse=True)
     for i in range(3):
-        res = sorted(numDict, key=numDict.get, reverse=True)[i]
-        pt1 = pt1*int(res)
+        res = sortedDict[i]
+        pt1 = pt1*int(res)  
     return pt1
 
 def part2(numDict):
     pt2=1
+    sortedDict = sorted(numDict, key=numDict.get, reverse=False)
     for i in range(3):
-        res = sorted(numDict, key=numDict.get, reverse=False)[i]
+        res = sortedDict[i]
         pt2 = pt2*int(res)
     return pt2
 
 start = perf_counter()
 
 numbers = getData()
-numDict = countFreq(numbers)
 
+numDict = countFreq(numbers)
 pt1 = part1(numDict)
 pt2 = part2(numDict)
 end = perf_counter()
-
 print("Part 1:",pt1)
 print("Part 2:",pt2)
 print("time elapsed:",end-start)
